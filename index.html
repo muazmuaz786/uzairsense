@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UzAirSense · Live AQI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logo.png">
+</head>
+<body class="theme-dark">
+  <div class="page-root">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark">
+          <img src="logo.png" alt="logo" class="brand-icon">
+          <span class="brand-text" data-i18n="brand">UzAirSense</span>
+        </div>
+      </div>
+      <div class="topbar-center">
+        <div class="mini-aqi-chip" id="mini-aqi-chip">
+          <span class="mini-aqi-label" data-i18n="mini_aqi">AQI</span>
+          <span class="mini-aqi-value" id="mini-aqi-value">--</span>
+        </div>
+        <div class="mini-city" id="mini-city">--</div>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switch">
+          <button class="lang-btn lang-active" data-lang-btn="en">EN</button>
+          <button class="lang-btn" data-lang-btn="uz">UZ</button>
+          <button class="lang-btn" data-lang-btn="ru">RU</button>
+        </div>
+        <button class="mode-toggle" id="mode-toggle">
+          <span class="mode-icon" id="mode-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout-main">
+      <section class="hero-row">
+        <div class="card hero-card" data-skeleton>
+          <div class="hero-header">
+            <div class="hero-title-block">
+              <h1 class="hero-title" data-i18n="section_current">Current Air Quality</h1>
+              <p class="hero-subtitle" id="city-label">
+                <span data-i18n="label_city">City</span> ·
+                <span id="city-name">--</span>
+              </p>
+            </div>
+            <div class="hero-meta">
+              <span class="hero-updated-label" data-i18n="label_updated">Updated just now</span>
+            </div>
+          </div>
+
+          <div class="hero-body">
+            <div class="hero-aqi-main">
+              <div class="hero-aqi-number" id="current-aqi-number" data-skeleton>--</div>
+              <div class="hero-aqi-meta">
+                <div class="hero-aqi-pill" id="current-aqi-label" data-skeleton>--</div>
+                <div class="hero-aqi-text" id="current-aqi-desc" data-skeleton>--</div>
+              </div>
+            </div>
+            <div class="hero-aqi-side">
+              <ul class="pollutant-list" id="pollutant-list">
+              </ul>
+            </div>
+          </div>
+
+          <div class="hero-messages">
+            <div class="msg-card" data-skeleton>
+              <div class="msg-label" data-i18n="msg_now_title">Right now</div>
+              <div class="msg-text" id="gpt-now">--</div>
+            </div>
+            <div class="msg-card" data-skeleton>
+              <div class="msg-label" data-i18n="msg_sensitive_title">Sensitive groups</div>
+              <div class="msg-text" id="gpt-sensitive">--</div>
+            </div>
+            <div class="msg-card" data-skeleton>
+              <div class="msg-label" data-i18n="msg_general_title">General advice</div>
+              <div class="msg-text" id="gpt-general">--</div>
+            </div>
+            <div class="msg-card" data-skeleton>
+              <div class="msg-label" data-i18n="msg_mask_title">Mask</div>
+              <div class="msg-text" id="gpt-mask">--</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-row">
+        <div class="card card-column" data-skeleton>
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="section_best">Best Times to Breathe</h2>
+            <p class="card-subtitle" data-i18n="section_best_hint">
+              Plan outdoor activities during these cleaner air windows.
+            </p>
+          </div>
+          <div class="best-times-wrap" id="best-times-list">
+          </div>
+        </div>
+
+        <div class="card card-column" data-skeleton>
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="section_health">What This Means for You</h2>
+            <p class="card-subtitle" id="health-summary">--</p>
+          </div>
+          <ul class="health-list" id="health-list">
+          </ul>
+        </div>
+      </section>
+
+      <section class="grid-row">
+        <div class="card card-column" data-skeleton>
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="section_trend_past">Air Quality Trend (Past 24h)</h2>
+            <p class="card-subtitle" data-i18n="section_trend_past_hint">
+              How air quality moved over the last 24 hours.
+            </p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="trend-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="card card-column" data-skeleton>
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="section_trend_next">Forecast (Next 24h)</h2>
+            <p class="card-subtitle" data-i18n="section_trend_next_hint">
+              Predicted AQI based on PM2.5, PM10 and weather.
+            </p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="forecast-chart"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="footer-left">
+        <span class="footer-brand">UzAirSense</span>
+        <span class="footer-dot">•</span>
+        <span class="footer-text" data-i18n="footer_tag">
+          Model-based AQI estimation for Uzbekistan cities.
+        </span>
+      </div>
+      <div class="footer-right">
+        <span class="footer-text" data-i18n="footer_live_note">
+          Live AQI powered by API Ninjas and Open-Meteo
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
